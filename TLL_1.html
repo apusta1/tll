@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>English Quest: Learn & Assess | Choose Your Adventure</title>
+    <title>English Quest: Choose Your Adventure</title>
     <style>
         * {
             margin: 0;
@@ -30,7 +30,6 @@
             background: transparent;
         }
 
-        /* main game column */
         .game-column {
             flex: 2;
             min-width: 280px;
@@ -40,7 +39,6 @@
             overflow: hidden;
         }
 
-        /* assessment column */
         .assessment-column {
             flex: 1;
             min-width: 260px;
@@ -208,7 +206,17 @@
             cursor: pointer;
         }
 
-        /* Assessment Styles */
+        .reset-btn:hover {
+            background: #dbcfbf;
+            transform: scale(0.97);
+        }
+
+        .status-message {
+            font-size: 0.85rem;
+            color: #7f8c8d;
+            font-style: italic;
+        }
+
         .assessment-header {
             display: flex;
             justify-content: space-between;
@@ -293,6 +301,10 @@
             font-size: 1rem;
         }
 
+        .submit-btn:hover {
+            background: #ff9f1a;
+        }
+
         .vocab-list {
             margin-top: 25px;
             padding-top: 15px;
@@ -331,7 +343,7 @@
     <!-- Main Game Column -->
     <div class="game-column">
         <div class="scenario-header">
-            <span class="scenario-title">📖 ENGLISH CHRONICLES • ASSESS & LEARN</span>
+            <span class="scenario-title">📖 ENGLISH CHRONICLES • READ & LEARN</span>
             <span class="progress-badge" id="progressLabel">📍 Chapter 1</span>
         </div>
 
@@ -368,31 +380,80 @@
 </div>
 
 <script>
-    // ---------- STORY GRAPH (same as yours but with tags for assessment triggers) ----------
+    // ---------- STORY GRAPH ----------
     const storyGraph = {
-        start: { id: "start", npcMessage: { speaker: "📖 LEO (Bookshop owner)", text: "Good morning! You look like you're searching for something special. Can I help you find a book today?" }, choices: [
-            { text: "🤝 'Yes! I'm looking for a novel by a local author.'", userSays: "Yes! I'm looking for a novel by a local author.", nextNode: "rec_books" },
-            { text: "☕ 'Actually, I'm looking for a quiet café nearby.'", userSays: "Actually, I'm looking for a quiet café nearby.", nextNode: "cafe_ask" },
-            { text: "😅 'I'm supposed to meet a friend here. Mind if I browse?'", userSays: "I'm supposed to meet a friend here. Mind if I browse?", nextNode: "browse_friendly" }
-        ] },
-        rec_books: { id: "rec_books", npcMessage: { speaker: "📖 LEO", text: "Oh, absolutely! I just got a beautiful collection of short stories by Elena Marquez — perfect for learners. Would you like a signed copy?" }, assessmentTrigger: "rec_books", choices: [
-            { text: "✨ 'That sounds wonderful! How much is it?'", userSays: "That sounds wonderful! How much is it?", nextNode: "buy_book" },
-            { text: "📚 'Can you tell me about the language level?'", userSays: "Can you tell me about the language level?", nextNode: "style_discuss" }
-        ] },
-        cafe_ask: { id: "cafe_ask", npcMessage: { speaker: "📖 LEO", text: "Sure! Two blocks down there's 'The Inkwell,' they have excellent tea and a quiet reading nook." }, assessmentTrigger: "cafe_ask", choices: [
-            { text: "🍰 'Are they open this late?'", userSays: "Are they open this late?", nextNode: "cafe_hours" },
-            { text: "🗺️ 'Do you have any mystery novels set in this city?'", userSays: "Do you have any mystery novels set in this city?", nextNode: "mystery_rec" }
-        ] },
-        browse_friendly: { id: "browse_friendly", npcMessage: { speaker: "📖 LEO", text: "Of course, take your time! We have a reading corner by the window." }, assessmentTrigger: "browse_friendly", choices: [
-            { text: "🙏 'Could you recommend a book for English idioms?'", userSays: "Could you recommend a book for English idioms?", nextNode: "idioms_help" },
-            { text: "🕰️ 'How long have you owned this shop?'", userSays: "How long have you owned this shop?", nextNode: "shop_story" }
-        ] },
-        buy_book: { id: "buy_book", npcMessage: { speaker: "📖 LEO", text: "It's $14.99, but for a first-time visitor, I'll give you 10% off!" }, isEnding: true, choices: [] },
-        style_discuss: { id: "style_discuss", npcMessage: { speaker: "📖 LEO", text: "Her English is vivid but not overly complex — great for intermediate learners." }, isEnding: true, choices: [] },
-        cafe_hours: { id: "cafe_hours", npcMessage: { speaker: "📖 LEO", text: "The Inkwell closes at 9 PM. Tell them Leo sent you — they might give you a free cookie!" }, isEnding: true, choices: [] },
-        mystery_rec: { id: "mystery_rec", npcMessage: { speaker: "📖 LEO", text: "Yes! 'Shadows on Bridge Street' — a gripping whodunit set in our neighborhood." }, isEnding: true, choices: [] },
-        idioms_help: { id: "idioms_help", npcMessage: { speaker: "📖 LEO", text: "We have 'English Idioms in Use' and a fun idioms card game." }, isEnding: true, choices: [] },
-        shop_story: { id: "shop_story", npcMessage: { speaker: "📖 LEO", text: "It'll be 8 years this autumn! I inherited it from my aunt. It's been a wonderful journey." }, isEnding: true, choices: [] }
+        start: { 
+            id: "start", 
+            npcMessage: { speaker: "📖 LEO (Bookshop owner)", text: "Good morning! You look like you're searching for something special. Can I help you find a book today?" }, 
+            choices: [
+                { text: "🤝 'Yes! I'm looking for a novel by a local author.'", userSays: "Yes! I'm looking for a novel by a local author.", nextNode: "rec_books" },
+                { text: "☕ 'Actually, I'm looking for a quiet café nearby.'", userSays: "Actually, I'm looking for a quiet café nearby.", nextNode: "cafe_ask" },
+                { text: "😅 'I'm supposed to meet a friend here. Mind if I browse?'", userSays: "I'm supposed to meet a friend here. Mind if I browse?", nextNode: "browse_friendly" }
+            ] 
+        },
+        rec_books: { 
+            id: "rec_books", 
+            npcMessage: { speaker: "📖 LEO", text: "Oh, absolutely! I just got a beautiful collection of short stories by Elena Marquez — perfect for learners. Would you like a signed copy?" }, 
+            assessmentTrigger: "rec_books", 
+            choices: [
+                { text: "✨ 'That sounds wonderful! How much is it?'", userSays: "That sounds wonderful! How much is it?", nextNode: "buy_book" },
+                { text: "📚 'Can you tell me about the language level?'", userSays: "Can you tell me about the language level?", nextNode: "style_discuss" }
+            ] 
+        },
+        cafe_ask: { 
+            id: "cafe_ask", 
+            npcMessage: { speaker: "📖 LEO", text: "Sure! Two blocks down there's 'The Inkwell,' they have excellent tea and a quiet reading nook." }, 
+            assessmentTrigger: "cafe_ask", 
+            choices: [
+                { text: "🍰 'Are they open this late?'", userSays: "Are they open this late?", nextNode: "cafe_hours" },
+                { text: "🗺️ 'Do you have any mystery novels set in this city?'", userSays: "Do you have any mystery novels set in this city?", nextNode: "mystery_rec" }
+            ] 
+        },
+        browse_friendly: { 
+            id: "browse_friendly", 
+            npcMessage: { speaker: "📖 LEO", text: "Of course, take your time! We have a reading corner by the window." }, 
+            assessmentTrigger: "browse_friendly", 
+            choices: [
+                { text: "🙏 'Could you recommend a book for English idioms?'", userSays: "Could you recommend a book for English idioms?", nextNode: "idioms_help" },
+                { text: "🕰️ 'How long have you owned this shop?'", userSays: "How long have you owned this shop?", nextNode: "shop_story" }
+            ] 
+        },
+        buy_book: { 
+            id: "buy_book", 
+            npcMessage: { speaker: "📖 LEO", text: "It's $14.99, but for a first-time visitor, I'll give you 10% off!" }, 
+            isEnding: true, 
+            choices: [] 
+        },
+        style_discuss: { 
+            id: "style_discuss", 
+            npcMessage: { speaker: "📖 LEO", text: "Her English is vivid but not overly complex — great for intermediate learners." }, 
+            isEnding: true, 
+            choices: [] 
+        },
+        cafe_hours: { 
+            id: "cafe_hours", 
+            npcMessage: { speaker: "📖 LEO", text: "The Inkwell closes at 9 PM. Tell them Leo sent you — they might give you a free cookie!" }, 
+            isEnding: true, 
+            choices: [] 
+        },
+        mystery_rec: { 
+            id: "mystery_rec", 
+            npcMessage: { speaker: "📖 LEO", text: "Yes! 'Shadows on Bridge Street' — a gripping whodunit set in our neighborhood." }, 
+            isEnding: true, 
+            choices: [] 
+        },
+        idioms_help: { 
+            id: "idioms_help", 
+            npcMessage: { speaker: "📖 LEO", text: "We have 'English Idioms in Use' and a fun idioms card game." }, 
+            isEnding: true, 
+            choices: [] 
+        },
+        shop_story: { 
+            id: "shop_story", 
+            npcMessage: { speaker: "📖 LEO", text: "It'll be 8 years this autumn! I inherited it from my aunt. It's been a wonderful journey." }, 
+            isEnding: true, 
+            choices: [] 
+        }
     };
 
     // ---------- ASSESSMENT QUESTIONS (mapped to triggers) ----------
@@ -538,21 +599,23 @@
         const node = storyGraph[nodeId];
         if (!node) return;
         currentNodeId = nodeId;
-        loadNodeMessages(nodeId);
+        
+        // Load NPC message for this node
+        if (node.npcMessage) {
+            addMessage(node.npcMessage.speaker, node.npcMessage.text, false);
+        }
+        
         document.getElementById("progressLabel").innerText = node.isEnding ? "🏁 Story Ending" : `📍 ${nodeId.replace(/_/g,' ')}`;
+        
         if (node.assessmentTrigger && !node.isEnding) {
             activeAssessmentTrigger = node.assessmentTrigger;
             renderAssessment(activeAssessmentTrigger);
         } else if (node.isEnding) {
             document.getElementById("assessmentArea").innerHTML = `<div style="background:#fff0e0; border-radius:20px; padding:20px; text-align:center;">🏆 Adventure complete! You've reached an ending. Press "Start Over" to explore new paths and earn more points!</div>`;
         }
+        
         renderChoices(node);
         scrollChatToBottom();
-    }
-
-    function loadNodeMessages(nodeId) {
-        const node = storyGraph[nodeId];
-        if (node && node.npcMessage) addMessage(node.npcMessage.speaker, node.npcMessage.text, false);
     }
 
     function renderChoices(node) {
@@ -577,17 +640,38 @@
     }
 
     function resetGame() {
+        // Reset all state
         currentNodeId = "start";
         conversationHistory = [];
         learningPoints = 0;
         collectedVocab.clear();
+        activeAssessmentTrigger = null;
+        
+        // Update displays
         updateScoreDisplay();
         renderVocabList();
-        activeAssessmentTrigger = null;
+        
+        // Clear conversation and add ONLY the initial start message
+        const logDiv = document.getElementById("conversationLog");
+        if (logDiv) logDiv.innerHTML = "";
+        conversationHistory = [];
+        
+        // Add the start node's NPC message
         const startNode = storyGraph["start"];
-        if (startNode && startNode.npcMessage) addMessage(startNode.npcMessage.speaker, startNode.npcMessage.text, false);
-        goToNode("start");
+        if (startNode && startNode.npcMessage) {
+            addMessage(startNode.npcMessage.speaker, startNode.npcMessage.text, false);
+        }
+        
+        // Set current node to start and render choices (without adding another message)
+        currentNodeId = "start";
+        renderChoices(startNode);
+        
+        // Update UI elements
+        document.getElementById("progressLabel").innerText = "📍 Chapter 1: Bookshop Welcome";
         document.getElementById("gameStatusMsg").innerHTML = "✨ New adventure! Make choices and then complete the Learning Check quizzes!";
+        document.getElementById("assessmentArea").innerHTML = "<div style='color:#8b6b4d; text-align:center; padding:20px;'>🧠 Make conversation choices →<br> After each major scene, answer questions to prove understanding!</div>";
+        
+        scrollChatToBottom();
     }
 
     function initGame() {
